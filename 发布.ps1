@@ -114,14 +114,14 @@ $releaseBody = @{
 $release = Invoke-RestMethod -Headers $headers -Uri "$apiRoot/releases" -Method Post -ContentType 'application/json' -Body $releaseBody
 
 try {
-    $uploadName = [Uri]::EscapeDataString([IO.Path]::GetFileName($apkPath))
+    $uploadName = [Uri]::EscapeDataString("$($app.id)-v$versionCode.apk")
     $uploadHeaders = @{
         Authorization = "Bearer $($credential.password)"
         Accept = 'application/vnd.github+json'
     }
-    Invoke-RestMethod -Headers $uploadHeaders -Uri "https://uploads.github.com/repos/$repoOwner/$repoName/releases/$($release.id)/assets?name=$uploadName" -Method Post -ContentType 'application/vnd.android.package-archive' -InFile $apkPath | Out-Null
-
-    $assetUrl = "https://github.com/$repoOwner/$repoName/releases/download/$tag/$uploadName"
+    $uploadedAsset = Invoke-RestMethod -Headers $uploadHeaders -Uri "https://uploads.github.com/repos/$repoOwner/$repoName/releases/$($release.id)/assets?name=$uploadName" -Method Post -ContentType 'application/vnd.android.package-archive' -InFile $apkPath
+    $assetUrl = $uploadedAsset.browser_download_url
+    if (-not $assetUrl) { throw 'GitHub 未返回安装包下载地址。' }
     $manifest.enabled = $true
     $manifest.versionName = $versionName
     $manifest.versionCode = $versionCode
@@ -151,8 +151,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '版本资料推送失败。GitHub Release 保持草稿状态。' }
 
     $publishBody = @{ draft = $false } | ConvertTo-Json
-    Invoke-RestMethod -Headers $headers -Uri "$apiRoot/releases/$($release.id)" -Method Patch -ContentType 'application/json' -Body $publishBody | Out-Null
-    Write-Output "已发布：$($release.html_url)"
+    $publishedRelease = Invoke-RestMethod -Headers $headers -Uri "$apiRoot/releases/$($release.id)" -Method Patch -ContentType 'application/json' -Body $publishBody
+    Write-Output "已发布：$($publishedRelease.html_url)"
     Write-Output "版本：$versionName ($versionCode)"
     Write-Output "SHA-256：$sha256"
 } catch {
