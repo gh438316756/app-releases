@@ -1,4 +1,4 @@
-﻿# Android signing material and credentials
+# Android signing material and credentials
 *.jks
 *.keystore
 *.p12
@@ -18,4 +18,3 @@ build/
 # Editor and operating system files
 .DS_Store
 Thumbs.db
-
