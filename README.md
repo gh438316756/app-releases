@@ -1,45 +1,32 @@
-# 云影软件发布中心
+# 云影软件发布
 
-此仓库集中维护多个软件的公开版本索引和更新说明。线路配置继续留在原线路仓库。
+## 以后怎么发布
 
-## 目录
+软件升级完成后，把最终签名 APK 放到对应文件夹，并在同一文件夹写好 `更新说明.txt`。然后告诉 Codex“发布云影 HDR”或“发布云影剧场”。Codex 会识别 APK 版本、核对包名和签名、计算 SHA-256、上传安装包、更新版本信息并发布 GitHub Release。
 
-- `apps.json`：软件目录和各软件版本信息入口。
-- `apps/<应用ID>/update.json`：应用更新器读取的版本元数据。
-- `apps/<应用ID>/changelog.md`：用户可读的版本说明。
-- APK、EXE 等安装包发布到本仓库的 GitHub Releases，不直接提交到 Git 历史。
+| 软件 | APK 放置位置 | 更新说明 |
+|---|---|---|
+| 云影 HDR | `待发布/云影HDR/云影HDR.apk` | `待发布/云影HDR/更新说明.txt` |
+| 云影剧场 | `待发布/云影剧场/云影剧场.apk` | `待发布/云影剧场/更新说明.txt` |
 
-当前元数据均为未发布模板。完成正式签名、安装包校验和设备验收后，再填写版本号、下载地址及 SHA-256，并启用对应条目。
+版本号和下载地址不用手动填写。发布时从 APK 读取版本号，并自动生成下载链接和 SHA-256。仓库中的 `apps` 文件夹是软件更新功能读取的版本资料，由发布流程维护。
 
-## 发布约定
+## 第一次准备
 
-1. 应用 ID、Android applicationId 和正式签名密钥保持稳定。
-2. Android 每次更新递增 `versionCode`，更新包使用相同包名和正式签名。
-3. 上传 GitHub Release 附件后，计算 APK 的 SHA-256，再更新对应 `update.json`。
-4. 检查更新的客户端先读取 `apps.json`，再读取应用自己的 `update.json`。
-5. 客户端安装前核对 SHA-256。版本元数据后续应加入数字签名验证。
-6. 不提交签名密钥、密钥库、密码、用户数据、线路私密信息或本地构建产物。
+发布电脑需要安装 Android SDK 命令行工具，并在 Windows 凭据管理器中配置有此仓库写入权限的 GitHub 登录。不要把密码、令牌或签名密钥放进仓库。
 
-## 元数据字段
+发布脚本位于 `发布.ps1`。Codex 会在完成软件构建和必要验收后调用它。若由开发人员手动操作，在仓库目录运行：
 
-`update.json` 使用 UTF-8 JSON。未发布条目保持 `enabled` 为 `false`。
-
-```json
-{
-  "schemaVersion": 1,
-  "appId": "example-app",
-  "enabled": false,
-  "versionName": "",
-  "versionCode": 0,
-  "minimumVersionCode": 0,
-  "packageName": "",
-  "releaseDate": "",
-  "releaseNotes": "changelog.md",
-  "downloadUrl": "",
-  "sha256": "",
-  "sizeBytes": 0,
-  "mandatory": false
-}
+```powershell
+./发布.ps1 -软件 云影HDR
 ```
 
-`versionCode` 应为正整数。公开发布时 `downloadUrl` 指向对应 GitHub Release 附件，`sha256` 使用 64 位十六进制摘要。
+云影剧场使用 `-软件 云影剧场`。
+
+## 重要约定
+
+- APK 必须使用原有包名和正式签名，Android `versionCode` 必须高于已发布版本。
+- 发布前先完成本次改动要求的验收。APK 签名正确并不代表功能验收已通过。
+- GitHub Release 保存安装包，Git 仓库只保存版本资料和更新说明。
+- 线路仍由原线路仓库管理。
+- 此发布仓库当前只提供发布资料和脚本。两款应用接入在线检查更新后，盒子才会自动发现这里发布的新版本。
