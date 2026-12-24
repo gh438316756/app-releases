@@ -13,7 +13,7 @@
                      "appId":  "yunying-theater",
                      "name":  "云影剧场",
                      "platform":  "android",
-                     "enabled":  false,
+                     "enabled":  true,
                      "updateManifest":  "apps/yunying-theater/update.json"
                  }
              ]

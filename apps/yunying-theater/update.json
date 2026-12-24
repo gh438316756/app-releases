@@ -1,16 +1,16 @@
-{
-  "schemaVersion": 1,
-  "appId": "yunying-theater",
-  "enabled": false,
-  "versionName": "",
-  "versionCode": 0,
-  "minimumVersionCode": 0,
-  "packageName": "com.yunying.theater",
-  "signerSha256": "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
-  "releaseDate": "",
-  "releaseNotes": "changelog.md",
-  "downloadUrl": "",
-  "sha256": "",
-  "sizeBytes": 0,
-  "mandatory": false
+﻿{
+    "schemaVersion":  1,
+    "appId":  "yunying-theater",
+    "enabled":  true,
+    "versionName":  "1.0",
+    "versionCode":  593,
+    "minimumVersionCode":  0,
+    "packageName":  "com.yunying.theater",
+    "signerSha256":  "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
+    "releaseDate":  "2026-12-24",
+    "releaseNotes":  "云影剧场 1.0 初始版本。此安装包作为后续版本升级的固定基线。",
+    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/untagged-efa74cc98da2c37f86fa/yunying-theater-v593.apk",
+    "sha256":  "f6996e631fe7a16e7f1d044275101810f71702320c811f6ed45377708d9b2665",
+    "sizeBytes":  64821065,
+    "mandatory":  false
 }
