@@ -9,7 +9,7 @@
     "signerSha256":  "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
     "releaseDate":  "2026-12-24",
     "releaseNotes":  "云影 HDR 1.0 初始版本。此安装包作为后续版本升级的固定基线。",
-    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v592/%E4%BA%91%E5%BD%B1HDR.apk",
+    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v592/HDR.apk",
     "sha256":  "f6a33b441835340954ec1fff8a0145ea1282076b10dddf5f96b04e02358d1721",
     "sizeBytes":  55646000,
     "mandatory":  false
