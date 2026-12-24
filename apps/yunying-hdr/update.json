@@ -9,7 +9,7 @@
     "signerSha256":  "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
     "releaseDate":  "2026-12-24",
     "releaseNotes":  "增加启动时在线检查更新。发现新版后可下载并校验安装包，通过系统安装程序覆盖升级，保留原应用数据。",
-    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/untagged-1dfa2053226dcaf30f55/yunying-hdr-v593.apk",
+    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v593/yunying-hdr-v593.apk",
     "sha256":  "3401a4bb4dae66218aa4fab071ea2989e4a46973111eba6c43ebb353a200474e",
     "sizeBytes":  55662442,
     "mandatory":  false
