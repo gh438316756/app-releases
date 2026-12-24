@@ -129,6 +129,7 @@ try {
     $manifest.packageName = $packageName
     $manifest.signerSha256 = $signerSha256
     $manifest.releaseDate = (Get-Date).ToString('yyyy-MM-dd')
+    $manifest.releaseNotes = $notes
     $manifest.downloadUrl = $assetUrl
     $manifest.sha256 = $sha256
     $manifest.sizeBytes = $sizeBytes
