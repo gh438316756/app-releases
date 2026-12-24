@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "yunying-theater",
+  "enabled": false,
+  "versionName": "",
+  "versionCode": 0,
+  "minimumVersionCode": 0,
+  "packageName": "com.yunying.theater",
+  "releaseDate": "",
+  "releaseNotes": "changelog.md",
+  "downloadUrl": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "mandatory": false
+}

@@ -1,0 +1,19 @@
+# Android signing material and credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# Local build output
+build/
+*.apk
+*.aab
+*.exe
+*.idsig
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db

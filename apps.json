@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/gh438316756/app-releases",
+  "apps": [
+    {
+      "appId": "yunying-hdr",
+      "name": "云影 HDR",
+      "platform": "android",
+      "enabled": false,
+      "updateManifest": "apps/yunying-hdr/update.json"
+    },
+    {
+      "appId": "yunying-theater",
+      "name": "云影剧场",
+      "platform": "android",
+      "enabled": false,
+      "updateManifest": "apps/yunying-theater/update.json"
+    }
+  ]
+}
