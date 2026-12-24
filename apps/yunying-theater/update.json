@@ -6,6 +6,7 @@
   "versionCode": 0,
   "minimumVersionCode": 0,
   "packageName": "com.yunying.theater",
+  "signerSha256": "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
   "releaseDate": "",
   "releaseNotes": "changelog.md",
   "downloadUrl": "",

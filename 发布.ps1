@@ -64,8 +64,15 @@ if ($packageName -ne $app.package) {
 if ($versionCode -le 0) { throw 'APK versionCode 必须大于 0。' }
 $signatureResult = & $signer verify --verbose $apkPath 2>&1
 if ($LASTEXITCODE -ne 0) { throw "APK 签名校验失败：$signatureResult" }
+$certificateResult = & $signer verify --print-certs $apkPath 2>&1
+$certificateLine = $certificateResult | Where-Object { $_ -match 'Signer #1 certificate SHA-256 digest:' } | Select-Object -First 1
+if (-not $certificateLine) { throw '读取 APK 签名证书指纹失败。' }
+$signerSha256 = ([regex]::Match([string]$certificateLine, '[0-9a-fA-F]{64}$')).Value.ToLowerInvariant()
 
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if (-not $manifest.signerSha256 -or $signerSha256 -ne $manifest.signerSha256.ToLowerInvariant()) {
+    throw 'APK 签名证书与已验收正式版本不一致，不能覆盖升级。'
+}
 if ($versionCode -le [int]$manifest.versionCode) {
     throw "APK versionCode $versionCode 没有高于仓库记录的 $($manifest.versionCode)。"
 }
@@ -120,6 +127,7 @@ try {
     $manifest.versionCode = $versionCode
     $manifest.minimumVersionCode = 0
     $manifest.packageName = $packageName
+    $manifest.signerSha256 = $signerSha256
     $manifest.releaseDate = (Get-Date).ToString('yyyy-MM-dd')
     $manifest.downloadUrl = $assetUrl
     $manifest.sha256 = $sha256
