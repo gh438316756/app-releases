@@ -1,4 +1,4 @@
-# Android signing material and credentials
+﻿# Android signing material and credentials
 *.jks
 *.keystore
 *.p12
@@ -12,8 +12,10 @@ build/
 *.apk
 *.aab
 *.exe
+!云影软件发布工具.exe
 *.idsig
 
 # Editor and operating system files
 .DS_Store
 Thumbs.db
+
