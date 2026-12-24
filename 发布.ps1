@@ -114,14 +114,15 @@ $releaseBody = @{
 $release = Invoke-RestMethod -Headers $headers -Uri "$apiRoot/releases" -Method Post -ContentType 'application/json' -Body $releaseBody
 
 try {
-    $uploadName = [Uri]::EscapeDataString("$($app.id)-v$versionCode.apk")
+    $assetName = "$($app.id)-v$versionCode.apk"
+    $uploadName = [Uri]::EscapeDataString($assetName)
     $uploadHeaders = @{
         Authorization = "Bearer $($credential.password)"
         Accept = 'application/vnd.github+json'
     }
     $uploadedAsset = Invoke-RestMethod -Headers $uploadHeaders -Uri "https://uploads.github.com/repos/$repoOwner/$repoName/releases/$($release.id)/assets?name=$uploadName" -Method Post -ContentType 'application/vnd.android.package-archive' -InFile $apkPath
-    $assetUrl = $uploadedAsset.browser_download_url
-    if (-not $assetUrl) { throw 'GitHub 未返回安装包下载地址。' }
+    if ($uploadedAsset.name -ne $assetName) { throw "GitHub 保存的安装包名称异常：$($uploadedAsset.name)" }
+    $assetUrl = "https://github.com/$repoOwner/$repoName/releases/download/$tag/$assetName"
     $manifest.enabled = $true
     $manifest.versionName = $versionName
     $manifest.versionCode = $versionCode
