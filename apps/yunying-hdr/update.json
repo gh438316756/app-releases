@@ -10,7 +10,7 @@
     "releaseDate":  "2026-12-26",
     "releaseNotes":  "线路选中态增强。正在使用的线路采用高亮金色边框和深色底，遥控器焦点采用更强渐变。",
     "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v603/yunying-hdr-v603.apk",
-    "sha256":  "9793b8eb76693d1026a16f705f62fe31aece84d3cb0c26d46db8498c2b2caae7",
-    "sizeBytes":  0,
+    "sha256":  "3d36d5711a4e62628cb2801f0d01cc664ea6c59b22e64db33a6077100b8147f4",
+    "sizeBytes":  64800894,
     "mandatory":  false
 }

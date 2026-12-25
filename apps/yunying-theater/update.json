@@ -10,7 +10,7 @@
     "releaseDate":  "2026-12-26",
     "releaseNotes":  "线路选中态增强。正在使用的线路采用高亮金色边框和深色底，遥控器焦点采用更强渐变。",
     "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-theater-v603/yunying-theater-v603.apk",
-    "sha256":  "d70222b954295bdbce4dc33162cfb6a74bc03973d189da02b621d2e584bae983",
-    "sizeBytes":  0,
+    "sha256":  "8f9b997db7c7c43ee9528ee603ee710594a5605f0df9c96f0795e5912569771a",
+    "sizeBytes":  64964656,
     "mandatory":  false
 }
