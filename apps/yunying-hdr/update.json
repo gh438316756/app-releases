@@ -3,14 +3,14 @@
     "appId":  "yunying-hdr",
     "enabled":  true,
     "versionName":  "1.0.15",
-    "versionCode":  613,
+    "versionCode":  615,
     "minimumVersionCode":  0,
     "packageName":  "com.yunying.hdr.dpad1",
     "signerSha256":  "8c32f1eac6354e24d70ccd28f66f0811157a52b2fdc7e385e992a70ab3e55151",
     "releaseDate":  "2026-12-26",
-    "releaseNotes":  "授权后仅共享最近稳定线路及有效时间，不共享影片标识、观看历史或播放进度。修复从详情页播放时的线路记录。",
-    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v613/yunying-hdr-v613.apk",
-    "sha256":  "8a29a8c7c362cc69973285fe89dad4c7ab2210480fe74c591b7d2e75c7c77837",
+    "releaseNotes":  "从本版起，启动时检查新版并自动下载，校验通过后由系统确认安装。首次安装可能需要允许此来源。",
+    "downloadUrl":  "https://github.com/gh438316756/app-releases/releases/download/yunying-hdr-v615/yunying-hdr-v615.apk",
+    "sha256":  "bb78e4cba60e00fc1dccbc9fa220de19783fc3b20853fac6ca47d6226fba9dee",
     "sizeBytes":  64809776,
     "mandatory":  false
 }
